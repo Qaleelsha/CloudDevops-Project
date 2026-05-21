@@ -1,5 +1,6 @@
 import { useState } from "react";
 import API from "../services/api";
+import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 
@@ -19,25 +20,35 @@ export default function Login() {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    try {
-      const response = await API.post(
-        "/auth/login",
-        formData
-      );
+  try {
+    const res = await axios.post(
+      "http://localhost:8000/api/auth/login",
+      formData
+    );
 
-      localStorage.setItem(
-        "token",
-        response.data.token
-      );
+    // Save token
+    localStorage.setItem("token", res.data.token);
 
-      navigate("/home");
+    // Save user
+    localStorage.setItem(
+      "user",
+      JSON.stringify(res.data.user)
+    );
 
-    } catch (error) {
-      alert("Login failed");
-    }
-  };
+    alert("Login successful");
+
+    // Redirect home
+    navigate("/");
+  } catch (error) {
+    console.log(error);
+
+    alert(
+      error.response?.data?.message || "Login failed"
+    );
+  }
+};
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
