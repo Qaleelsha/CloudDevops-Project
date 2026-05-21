@@ -2,6 +2,13 @@ import { Link } from "react-router-dom";
 import { FaHospital } from "react-icons/fa";
 
 function Navbar() {
+    const logout = () => {
+  localStorage.removeItem("token");
+
+  localStorage.removeItem("user");
+
+  window.location.href = "/login";
+};
   return (
     <nav className="backdrop-blur-md bg-white/80 shadow-md px-10 py-5 flex justify-between items-center sticky top-0 z-50">
       <div className="flex items-center gap-3">
@@ -21,6 +28,13 @@ function Navbar() {
         </Link>
 
         <Link
+          to="/appointments"
+          className="font-semibold hover:text-cyan-600 transition"
+        >
+          My Appointments
+        </Link>
+
+        <Link
           to="/login"
           className="font-semibold hover:text-cyan-600 transition"
         >
@@ -33,6 +47,13 @@ function Navbar() {
         >
           Register
         </Link>
+
+        <button
+        onClick={logout}
+        className="bg-red-500 text-white px-5 py-2 rounded-full hover:bg-red-600 transition"
+        >
+        Logout
+        </button>
       </div>
     </nav>
   );
